@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatone Gioielli | Gioielli, orologi e diamanti certificati ad Andria</title>
+<meta name="description" content="Più di 80 brand, diamanti certificati IGI, GIA e HRD Antwerp, gioielli su misura. Spediamo in 24 ore, anche gratis. Corso Cavour 133/A, Andria.">
+<meta property="og:title" content="Fatone Gioielli">
+<meta property="og:description" content="Gioielli, orologi e diamanti certificati ad Andria. Più di 80 brand.">
+<meta property="og:image" content="img/eberhard-41034-cutout.webp">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-dark.webp">
+<link rel="preload" href="fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-italic-latin.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
+
+:root{
+  --ink:oklch(0.17 0.02 266);
+  --ink-2:oklch(0.26 0.03 266);
+  --paper:oklch(0.985 0.003 266);
+  --mist:oklch(0.945 0.006 266);
+  --line:oklch(0.88 0.008 266);
+  --muted:oklch(0.5 0.015 266);
+  --ghost:oklch(0.8 0.01 266);
+  --blue:oklch(0.47 0.27 265);
+  --blue-deep:oklch(0.22 0.14 266);
+  --blue-soft:oklch(0.86 0.07 255);
+  --on-blue:oklch(0.985 0.005 266);
+  --on-blue-muted:oklch(0.88 0.04 260);
+  --script:oklch(0.985 0.003 266 / .14);
+  --script-ink:oklch(0.17 0.02 266 / .06);
+  --shadow:oklch(0.25 0.1 266 / .18);
+
+  --f-display:"Archivo Black","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --f-script:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-body:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --wrap:1280px;
+  --gut:clamp(16px,4vw,48px);
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--f-body)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.on-blue :focus-visible,.hero :focus-visible{outline-color:var(--on-blue)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--s2);top:-100px;z-index:50;background:var(--ink);color:var(--paper);padding:var(--s1) var(--s2)}
+.skip:focus{top:var(--s1)}
+.wrap{width:min(100%,var(--wrap));margin-inline:auto;padding-inline:var(--gut)}
+
+.display{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:-0.035em;line-height:.92;margin:0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.meta{font:700 .75rem/1.3 var(--f-body);letter-spacing:.02em}
+.script{font-family:var(--f-script);font-style:italic;font-weight:400;line-height:1.1;letter-spacing:-0.02em}
+
+/* buttons: all sharp corners */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s3);font:700 .95rem/1 var(--f-body);text-decoration:none;white-space:nowrap;border:2px solid currentColor;transition:transform .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--on-blue);color:var(--blue);border-color:var(--on-blue)}
+.btn-primary:hover{background:var(--ink);color:var(--on-blue);border-color:var(--ink)}
+.btn-ghost{color:var(--on-blue)}
+.btn-ghost:hover{background:var(--on-blue);color:var(--blue)}
+.btn-ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-ink:hover{background:var(--blue);border-color:var(--blue)}
+
+/* ---------- top strip + header ---------- */
+.strip{background:var(--ink);color:var(--paper)}
+.strip .wrap{display:flex;justify-content:space-between;gap:var(--s2);padding-block:var(--s1)}
+.strip p{margin:0}
+.strip p+p{display:none}
+.header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper);border-top:1px solid var(--ink-2)}
+.header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px}
+.burger{justify-self:start;display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:0;background:none;border:0;color:inherit;font:700 .8rem var(--f-body);cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor;transform:translateY(-3px)}
+.header .logo img{width:112px}
+.header-actions{justify-self:end;display:flex;gap:var(--s3);align-items:center}
+.header-actions a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.header-actions .search{display:none}
+.nav{background:var(--ink);border-top:1px solid var(--ink-2)}
+.nav ul{list-style:none;margin:0;padding:var(--s2) 0 var(--s3);display:grid;gap:var(--s1)}
+.nav a{display:block;padding:var(--s1) 0;text-decoration:none;font:400 1.5rem/1 var(--f-display);text-transform:uppercase;letter-spacing:-0.02em}
+.nav a:hover{color:var(--blue-soft)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;overflow:clip;color:var(--on-blue);
+  background:linear-gradient(180deg,var(--blue-deep) 0%,var(--blue) 46%,oklch(0.62 0.2 262) 74%,var(--blue-soft) 92%,var(--paper) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-script{position:absolute;z-index:-1;left:50%;top:44%;translate:-50% -50%;margin:0;font-size:clamp(9rem,34vw,30rem);color:var(--script);white-space:nowrap;pointer-events:none;user-select:none}
+.hero .wrap{display:grid;justify-items:center;text-align:center;padding-block:var(--s5) var(--s6);gap:var(--s3)}
+.hero h1{font-size:clamp(2.6rem,8.4vw,6.2rem);position:relative;z-index:2}
+.hero h1 .l2{display:block}
+.hero-specs{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1) var(--s3);width:100%;max-width:720px;color:var(--on-blue-muted)}
+.hero-specs p{margin:0}
+.hero-specs p:nth-child(even){text-align:right}
+.hero-object{position:relative;width:min(62vw,300px);margin-block:calc(var(--s3) * -1) 0}
+.hero-object img{filter:drop-shadow(0 30px 40px oklch(0.15 0.12 266 / .55));animation:float 7s var(--ease) infinite alternate}
+@keyframes float{from{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(10px) rotate(2deg)}}
+.hero .sub{font-size:clamp(2.1rem,6vw,4.4rem);margin:0;position:relative;z-index:2}
+.hero .lede{max-width:44ch;margin:0;font-size:1.0625rem;line-height:1.6;color:var(--on-blue)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center}
+.hero-foot{display:grid;grid-template-columns:1fr;gap:var(--s1);width:100%;color:var(--ink);margin-top:var(--s2)}
+.hero-foot p{margin:0}
+.hero-foot p:not(:first-child){display:none}
+
+/* ---------- about ---------- */
+.about{position:relative;isolation:isolate;background:var(--paper);padding-block:var(--s7);overflow:clip}
+.about-script{position:absolute;z-index:-1;right:-4vw;top:14%;margin:0;font-size:clamp(8rem,26vw,24rem);color:var(--script-ink);pointer-events:none}
+.about .wrap{display:grid;gap:var(--s5)}
+.about h2{font-size:clamp(1.9rem,4.6vw,3.6rem);line-height:.98;max-width:22ch}
+.about h2 em{font-style:normal;color:var(--ghost)}
+.about-meta{display:flex;justify-content:space-between;gap:var(--s2);max-width:46rem;border-top:1px solid var(--line);padding-top:var(--s2);color:var(--muted)}
+.about-meta p{margin:0}
+.about-body{display:grid;gap:var(--s4);align-items:start}
+.about-photo{width:min(100%,320px)}
+.about-photo figcaption{margin-top:var(--s2)}
+.about-photo figcaption span{display:block;color:var(--muted);font-weight:400}
+.about-text{max-width:60ch;display:grid;gap:var(--s2)}
+.about-text .about-chrome{mix-blend-mode:multiply}
+.about-text p{margin:0}
+.about-chrome{position:relative;justify-self:center;width:min(100%,480px);rotate:-8deg;margin-top:var(--s3)}
+
+/* ---------- categories ---------- */
+.cats{padding-block:var(--s7);border-top:1px solid var(--line)}
+.cats .wrap{display:grid;gap:var(--s5)}
+.cats-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.cats-head h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
+.cats-grid{display:grid;gap:var(--s4);align-items:center}
+.cat-list{list-style:none;margin:0;padding:0;counter-reset:c}
+.cat-list a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2);padding:4px 0;text-decoration:none;font:400 clamp(1.8rem,4.6vw,3.6rem)/1.05 var(--f-display);text-transform:uppercase;letter-spacing:-0.04em;color:var(--ghost);transition:color .25s var(--ease)}
+.cat-list a small{display:none;font:700 .8rem var(--f-body);letter-spacing:0;color:var(--muted);text-transform:none}
+.cat-list li.is-on a,.cat-list a:hover,.cat-list a:focus-visible{color:var(--ink)}
+.cat-list li.is-on a small{display:inline}
+.cat-stage{position:relative;aspect-ratio:4/5;background:var(--mist);width:min(100%,440px);justify-self:center}
+.cat-stage img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transform:scale(.96);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.cat-stage img.photo{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.cat-stage img.is-on{opacity:1;transform:none}
+.cat-note{max-width:30ch;color:var(--muted);margin:0}
+
+/* ---------- posters ---------- */
+.posters{position:relative;background:var(--mist);padding-block:var(--s7);overflow:clip}
+.posters-script{position:absolute;left:-2vw;bottom:-6%;margin:0;font-size:clamp(8rem,28vw,26rem);color:var(--script-ink);pointer-events:none;white-space:nowrap}
+.posters .wrap{display:grid;gap:var(--s4)}
+.posters-head{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;align-items:baseline}
+.posters-head h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,380px);gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s3);scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
+.poster{scroll-snap-align:start;position:relative;aspect-ratio:3/4;padding:var(--s3);display:grid;grid-template-rows:auto 1fr auto;overflow:clip;isolation:isolate}
+.poster .top,.poster .bot{display:flex;justify-content:space-between;gap:var(--s2)}
+.poster .top p,.poster .bot p{margin:0}
+.poster h3{font-size:clamp(1.7rem,2.3vw,2.1rem);align-self:start;margin-top:var(--s2);hyphens:none}
+.poster .obj{position:absolute;z-index:-1;left:8%;top:38%;width:84%;height:50%;object-fit:contain}
+.p-blue{background:linear-gradient(170deg,var(--blue-deep),var(--blue) 55%,oklch(0.66 0.18 258));color:var(--on-blue)}
+.p-blue .obj{filter:drop-shadow(0 24px 30px oklch(0.15 0.12 266 / .5))}
+.p-white{background:var(--paper)}
+.p-white h3{color:var(--ink)}
+.p-white .obj{mix-blend-mode:multiply}
+.p-ink{background:var(--ink);color:var(--paper)}
+.p-ink .big-script{position:absolute;z-index:-1;left:-6%;top:28%;font-size:9rem;color:oklch(0.985 0.003 266 / .16);margin:0}
+.p-ink ul{list-style:none;margin:0;padding:0;align-self:end;display:grid;gap:var(--s1);font-size:.95rem;color:var(--on-blue-muted)}
+.p-photo{color:var(--on-blue);padding:0;display:block}
+.p-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.p-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,oklch(0.12 0.03 200 / .55),transparent 40%,transparent 60%,oklch(0.12 0.03 200 / .7))}
+.p-photo .inner{display:grid;grid-template-rows:auto 1fr auto;padding:var(--s3);height:100%}
+
+/* ---------- featured products ---------- */
+.shop{position:relative;padding-block:var(--s7) var(--s8);overflow:clip}
+.shop-script{position:absolute;z-index:-1;right:-6vw;bottom:2%;margin:0;font-size:clamp(9rem,30vw,28rem);color:var(--script-ink);pointer-events:none}
+.shop .wrap{display:grid;gap:var(--s6)}
+.shop-head h2{font-size:clamp(1.9rem,5vw,4rem)}
+.shop-head h2 .l2{display:block;padding-left:clamp(0px,14vw,280px)}
+.shop-head .meta{display:flex;gap:var(--s3);margin-top:var(--s2);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s3);align-items:start}
+.card{display:grid;gap:var(--s2);text-decoration:none;color:inherit}
+.card .ph{position:relative;background:var(--mist);aspect-ratio:1;overflow:clip}
+.card .ph img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s var(--ease)}
+.card:hover .ph img,.card:focus-visible .ph img{transform:scale(1.05)}
+.card .info{display:grid;gap:2px;font-size:.875rem;line-height:1.3}
+.card .name{font-weight:700;margin:0}
+.card .coll{color:var(--muted);margin:0}
+.card .price{font-weight:700;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:768px){
+  .card .info{grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s2)}
+  .card .coll{grid-column:1}
+  .card .price{grid-row:1;grid-column:2}
+}
+.shop-cta{justify-self:center}
+
+/* ---------- diamonds ---------- */
+.diamonds{position:relative;isolation:isolate;overflow:clip;color:var(--on-blue);background:linear-gradient(180deg,var(--blue) 0%,var(--blue-deep) 100%);padding-block:var(--s7)}
+.diamonds-script{position:absolute;z-index:-1;left:50%;top:6%;translate:-50% 0;margin:0;font-size:clamp(7rem,22vw,20rem);color:var(--script);white-space:nowrap;pointer-events:none}
+.diamonds .wrap{display:grid;gap:var(--s6)}
+.diamonds h2{font-size:clamp(2.2rem,6vw,5rem);text-align:center}
+.diamonds .intro{max-width:58ch;margin:0 auto;text-align:center;color:var(--on-blue-muted);font-size:1.0625rem}
+.certs{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:0;padding:0;list-style:none;font:400 clamp(1.4rem,3vw,2rem)/1 var(--f-display);letter-spacing:-0.02em}
+.cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3);border-top:1px solid oklch(0.985 0.005 266 / .3);padding-top:var(--s4)}
+.cs h3{font:400 1.25rem/1 var(--f-display);text-transform:uppercase;margin:0 0 var(--s1)}
+.cs h3 span{font:italic 400 1rem var(--f-script);text-transform:none;color:var(--on-blue-muted);margin-left:6px}
+.cs p{margin:0;color:var(--on-blue-muted);font-size:.95rem;line-height:1.55}
+.diamonds .ctas{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center}
+
+/* ---------- services ---------- */
+.services{border-bottom:1px solid var(--line)}
+.services ul{list-style:none;margin:0 auto;padding-block:var(--s4);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.services li{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+.services strong{font:400 1rem/1.1 var(--f-display);text-transform:uppercase;color:var(--ink);letter-spacing:-0.01em}
+
+/* ---------- visit + newsletter ---------- */
+.visit{padding-block:var(--s7)}
+.visit .wrap{display:grid;gap:var(--s6)}
+.visit h2{font-size:clamp(2rem,5.4vw,4.2rem)}
+.visit h2 .script{display:block;text-transform:none;font-size:.9em;color:var(--blue);letter-spacing:-0.02em;line-height:1.15;padding-bottom:.08em}
+.visit-grid{display:grid;gap:var(--s5)}
+.visit dl{margin:0;display:grid;gap:var(--s3)}
+.visit dt{font-weight:700;font-size:.8rem;color:var(--muted)}
+.visit dd{margin:4px 0 0;font-size:1.125rem}
+.visit dd a{text-decoration-color:var(--blue);text-underline-offset:3px}
+.visit .ctas{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.news{background:var(--mist);padding:var(--s4)}
+.news h3{font:400 1.5rem/1 var(--f-display);text-transform:uppercase;margin:0 0 var(--s1)}
+.news p{margin:0 0 var(--s3);color:var(--muted)}
+.news label{display:block;font-weight:700;font-size:.9rem;margin-bottom:var(--s1)}
+.news .row{display:flex;gap:var(--s1);flex-wrap:wrap}
+.news input[type=email]{flex:1 1 220px;min-height:48px;padding:0 var(--s2);font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0}
+.news input[type=email]::placeholder{color:var(--muted)}
+.news .check{display:flex;gap:var(--s1);align-items:flex-start;margin-top:var(--s2);font-size:.85rem;font-weight:400}
+.news .check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue)}
+.news .msg{margin:var(--s2) 0 0;font-weight:700;min-height:1.5em}
+
+/* ---------- footer ---------- */
+.footer{background:var(--ink);color:var(--paper);padding-block:var(--s6) var(--s4);position:relative;overflow:clip}
+.footer .wrap{display:grid;gap:var(--s5)}
+.footer .logo img{width:150px}
+.f-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.f-cols h3{font:700 .8rem var(--f-body);color:var(--ghost);margin:0 0 var(--s2)}
+.f-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.f-cols a{text-decoration:none;display:inline-block;padding:4px 0}
+.f-cols a:hover{color:var(--blue-soft)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);border-top:1px solid var(--ink-2);padding-top:var(--s3);font-size:.8rem;color:var(--ghost)}
+.legal p{margin:0}
+.mock-note{background:var(--blue);color:var(--on-blue);text-align:center;font-size:.8rem;padding:var(--s1) var(--gut);margin:0}
+
+/* ---------- >= 768 ---------- */
+@media (min-width:768px){
+  .strip p+p{display:block}
+  .header-actions .search{display:inline-flex}
+  .nav ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero .wrap{padding-block:var(--s3) var(--s4);gap:var(--s2)}
+  .hero-object{width:220px;margin-block:calc(var(--s4) * -1) calc(var(--s4) * -1)}
+  .hero-foot{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-foot p:not(:first-child){display:block}
+  .hero-foot p:nth-child(2){text-align:center}
+  .hero-foot p:nth-child(3){text-align:right}
+  .about-body{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .about-text .about-chrome{justify-self:end;margin-top:var(--s4)}
+  .cats-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6) var(--s4)}
+  .grid .card:nth-child(3n+2){margin-top:var(--s7)}
+  .grid .card:nth-child(3n){margin-top:var(--s4)}
+  .cs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .services ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .f-cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  .hero-object{width:240px}
+  .hero-specs{display:grid;max-width:1000px;position:absolute;top:30%;left:50%;translate:-50% 0;pointer-events:none}
+  .rail{grid-auto-columns:minmax(0,calc((100% - 2 * var(--s3)) / 3.15))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<div class="strip meta"><div class="wrap">
+  <p>Venditore autorizzato</p>
+  <p>Spedizione gratuita per ordini sopra 50 €</p>
+  <p>Protezione acquisti gratuita fino a 2.500 €</p>
+</div></div>
+
+<header class="header">
+  <div class="wrap">
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menu</button>
+    <a class="logo" href="#main" aria-label="Fatone Gioielli, torna all'inizio"><img src="img/logo-white.webp" width="394" height="164" alt="Fatone Gioielli"></a>
+    <div class="header-actions meta">
+      <a class="search" href="https://fatonegioielli.com/module/leoproductsearch/productsearch">Cerca</a>
+      <a href="https://fatonegioielli.com/carrello">Carrello (0)</a>
+    </div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Principale" hidden>
+    <ul class="wrap">
+      <li><a href="https://fatonegioielli.com/4-donna">Donna</a></li>
+      <li><a href="https://fatonegioielli.com/3-uomo">Uomo</a></li>
+      <li><a href="https://fatonegioielli.com/5-unisex">Unisex</a></li>
+      <li><a href="https://fatonegioielli.com/330-casa">Casa e arredo</a></li>
+      <li><a href="https://fatonegioielli.com/brands">Brand</a></li>
+      <li><a href="https://fatonegioielli.com/offerte">Sconti</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <p class="hero-script script" aria-hidden="true">Fatone</p>
+  <div class="wrap">
+    <h1 class="display" id="hero-title">Fatti per restare<span class="sr-only">. </span></h1>
+    <div class="hero-specs meta" aria-hidden="true">
+      <p>Eberhard &amp; Co.</p><p>Rif. 41034-VS-CPV</p>
+      <p>Certificati IGI, GIA, HRD Antwerp</p><p>Andria, Corso Cavour 133/A</p>
+    </div>
+    <figure class="hero-object">
+      <img src="img/eberhard-41034-cutout.webp" width="488" height="822" alt="Orologio Eberhard &amp; Co. con lunetta verde e bracciale in acciaio" fetchpriority="high">
+    </figure>
+    <p class="display sub" aria-hidden="true">Oltre 80 brand</p>
+    <p class="lede">Gioielli, orologi e diamanti certificati da Andria. Più di 80 brand, spediamo in 24 ore, anche gratis.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#vetrina">Scopri la vetrina</a>
+      <a class="btn btn-ghost" href="#su-misura">Gioielli su misura</a>
+    </div>
+    <div class="hero-foot meta" aria-hidden="true">
+      <p>Spedizioni 24/48 h</p>
+      <p>Reso entro 14 giorni</p>
+      <p>Pagamenti 3D Secure</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="about-title">
+  <p class="about-script script" aria-hidden="true">Andria</p>
+  <div class="wrap">
+    <h2 class="display" id="about-title">Ad Andria da un decennio, <em>con diamanti certificati e gioielli su misura</em></h2>
+    <div class="about-meta meta"><p>Chi siamo</p><p>Fatone Gioielli</p></div>
+    <div class="about-body">
+      <figure class="about-photo" style="margin:0">
+        <img src="img/editorial-anelli.webp" width="1040" height="1040" loading="lazy" alt="Mano con anelli e orecchini in argento su sfondo scuro">
+        <figcaption class="meta">[NOME DEL TITOLARE QUI]<span>Titolare di Fatone Gioielli</span></figcaption>
+      </figure>
+      <div class="about-text">
+        <p>Fatone Gioielli offre una vasta gamma di alta gioielleria di ricerca, scelta per l'accuratezza dei dettagli e dei materiali.</p>
+        <p>Realizziamo gioielli personalizzati: forma, materiale e diamanti li scegli tu, con lo staff che ti segue dal disegno alla consegna. Dopo l'acquisto restiamo a disposizione per consigli, regali e assistenza.</p>
+        <img class="about-chrome" src="img/bracciale-ciclon.webp" width="900" height="572" loading="lazy" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cats" aria-labelledby="cats-title">
+  <div class="wrap">
+    <div class="cats-head">
+      <h2 class="display" id="cats-title">Cerca per categoria</h2>
+      <p class="meta" style="margin:0;color:var(--muted)">Donna, uomo, unisex</p>
+    </div>
+    <div class="cats-grid">
+      <ul class="cat-list" data-cats>
+        <li class="is-on"><a href="https://fatonegioielli.com/2231-gioielli" data-i="0">Gioielli donna <small>Ti Sento Milano, Ciclon</small></a></li>
+        <li><a href="https://fatonegioielli.com/1231-gioielli" data-i="1">Gioielli uomo <small>Zancan, Spadarella</small></a></li>
+        <li><a href="https://fatonegioielli.com/2282-orologi" data-i="2">Orologi <small>Eberhard &amp; Co., D1 Milano</small></a></li>
+        <li><a href="https://fatonegioielli.com/content/11-diamanti-certificati" data-i="3">Diamanti <small>IGI, GIA, HRD Antwerp</small></a></li>
+        <li><a href="https://fatonegioielli.com/brands" data-i="4">Brand <small>Più di 80</small></a></li>
+      </ul>
+      <div class="cat-stage" aria-hidden="true">
+        <img class="is-on" src="img/collana-perle-34050yp.webp" width="674" height="910" loading="lazy" alt="">
+        <img src="img/croce-zancan-esc046.webp" width="266" height="606" loading="lazy" alt="">
+        <img src="img/eberhard-41035.webp" width="320" height="496" loading="lazy" alt="">
+        <img src="img/anello-78072tz.webp" width="348" height="258" loading="lazy" alt="">
+        <img class="photo" src="img/editorial-mani.webp" width="1240" height="870" loading="lazy" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="posters" aria-labelledby="posters-title">
+  <p class="posters-script script" aria-hidden="true">Fatone</p>
+  <div class="wrap">
+    <div class="posters-head">
+      <h2 class="display" id="posters-title">In negozio adesso</h2>
+      <p class="meta" style="margin:0;color:var(--muted)">Scorri</p>
+    </div>
+    <div class="rail" tabindex="0" role="region" aria-label="Collezioni in evidenza, scorrimento orizzontale">
+      <article class="poster p-blue">
+        <div class="top meta"><p>Eberhard &amp; Co.</p><p>Donna, 30 mm</p></div>
+        <h3 class="display">Il tempo, in acciaio</h3>
+        <img class="obj" src="img/eberhard-61009br-blue.webp" width="414" height="776" loading="lazy" alt="Orologio da donna Eberhard &amp; Co. 61009 con lunetta di brillanti">
+        <div class="bot meta"><p>Rif. 61009BR-CA-QB</p><p><a href="https://fatonegioielli.com/brand/4-eberhard-co">Vedi il brand</a></p></div>
+      </article>
+      <article class="poster p-white">
+        <div class="top meta"><p>Ciclon</p><p>Bracciale</p></div>
+        <h3 class="display">Monete e maglie</h3>
+        <img class="obj" src="img/bracciale-ciclon.webp" width="900" height="572" loading="lazy" alt="Bracciale Ciclon con monete in metallo argentato">
+        <div class="bot meta"><p>Rif. 001892</p><p>108,99 €</p></div>
+      </article>
+      <article class="poster p-ink" id="su-misura">
+        <p class="big-script script" aria-hidden="true">Su misura</p>
+        <div class="top meta"><p>Laboratorio</p><p>Su richiesta</p></div>
+        <h3 class="display">Il tuo gioiello, su misura</h3>
+        <ul>
+          <li>Scegli forma e materiale</li>
+          <li>Scegli il diamante, certificato</li>
+          <li><a href="#visita">Prendi appuntamento in negozio</a></li>
+        </ul>
+      </article>
+      <article class="poster p-photo">
+        <img src="img/editorial-d1.webp" width="1440" height="1040" loading="lazy" alt="Orologio D1 Milano nero tra sfere verde acqua">
+        <div class="inner">
+          <div class="top meta"><p>D1 Milano</p><p>Orologi</p></div>
+          <h3 class="display">Nero, deciso</h3>
+          <div class="bot meta"><p>Uomo e donna</p><p><a href="https://fatonegioielli.com/2282-orologi">Vedi gli orologi</a></p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="vetrina" aria-labelledby="shop-title">
+  <p class="shop-script script" aria-hidden="true">Vetrina</p>
+  <div class="wrap">
+    <div class="shop-head">
+      <h2 class="display" id="shop-title">Scelti in vetrina <span class="l2">questa settimana</span></h2>
+      <div class="meta"><p style="margin:0">Prezzi dal sito al 2/12/2026</p></div>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://fatonegioielli.com/in-oro/13061-bracciale-donna-fatone-brc-ngz-750-01.html">
+        <div class="ph"><img src="img/bracciale-fatone-750.webp" width="768" height="830" loading="lazy" alt="Bracciale donna Fatone in oro 750"></div>
+        <div class="info"><p class="name">Bracciale Fatone BRC-NGZ-750-01</p><p class="coll">Gioielli donna, oro</p><p class="price">600,00 €</p></div>
+      </a>
+      <a class="card" href="https://fatonegioielli.com/brand/4-eberhard-co">
+        <div class="ph"><img src="img/eberhard-31071.webp" width="296" height="494" loading="lazy" alt="Orologio uomo Eberhard &amp; Co. 31071 con quadrante bianco"></div>
+        <div class="info"><p class="name">Eberhard &amp; Co. 31071-CA, 41 mm</p><p class="coll">Orologi uomo</p><p class="price">3.410,00 €</p></div>
+      </a>
+      <a class="card" href="https://fatonegioielli.com/con-perle/13040-collana-donna-ti-sento-milano-34050yp-8717828263303.html">
+        <div class="ph"><img src="img/collana-perle-34050yp.webp" width="674" height="910" loading="lazy" alt="Collana di perle Ti Sento Milano con chiusura dorata"></div>
+        <div class="info"><p class="name">Collana Ti Sento Milano 34050YP</p><p class="coll">Gioielli donna, perle</p><p class="price">108,99 €</p></div>
+      </a>
+      <a class="card" href="https://fatonegioielli.com/1231-gioielli">
+        <div class="ph"><img src="img/bracciale-zancan-exb955.webp" width="810" height="364" loading="lazy" alt="Bracciale uomo Zancan in argento con dettaglio nero"></div>
+        <div class="info"><p class="name">Bracciale Zancan EXB955</p><p class="coll">Gioielli uomo</p><p class="price">248,00 €</p></div>
+      </a>
+      <a class="card" href="https://fatonegioielli.com/2231-gioielli">
+        <div class="ph"><img src="img/orecchini-78068zy.webp" width="332" height="274" loading="lazy" alt="Orecchini Ti Sento Milano a cerchio in argento e oro"></div>
+        <div class="info"><p class="name">Orecchini Ti Sento Milano 78068ZY</p><p class="coll">Gioielli donna</p><p class="price">149,00 €</p></div>
+      </a>
+      <a class="card" href="https://fatonegioielli.com/2282-orologi">
+        <div class="ph"><img src="img/eberhard-41030.webp" width="292" height="522" loading="lazy" alt="Orologio uomo Eberhard &amp; Co. 41030 con cinturino in pelle nera"></div>
+        <div class="info"><p class="name">Eberhard &amp; Co. 41030-32-SE-CP, 41 mm</p><p class="coll">Orologi uomo</p><p class="price">1.800,00 €</p></div>
+      </a>
+    </div>
+    <a class="btn btn-ink shop-cta" href="https://fatonegioielli.com/2231-gioielli">Vedi tutto il catalogo</a>
+  </div>
+</section>
+
+<section class="diamonds on-blue" aria-labelledby="diam-title">
+  <p class="diamonds-script script" aria-hidden="true">Diamanti</p>
+  <div class="wrap">
+    <h2 class="display" id="diam-title">Diamanti certificati</h2>
+    <p class="intro">Usiamo solo diamanti certificati dai principali istituti gemmologici. Ogni pietra arriva con il suo certificato di autenticità e qualità.</p>
+    <ul class="certs" aria-label="Istituti di certificazione"><li>IGI</li><li>GIA</li><li>HRD Antwerp</li></ul>
+    <div class="cs">
+      <div><h3>Carato <span>carat</span></h3><p>Il peso: un carato vale 0,2 grammi. Selezioniamo pietre di diverse dimensioni.</p></div>
+      <div><h3>Purezza <span>clarity</span></h3><p>Da FL, senza inclusioni a 10x, fino a I3, con inclusioni visibili a occhio nudo.</p></div>
+      <div><h3>Colore <span>color</span></h3><p>Dalla D, incolore e rarissima, alla Z, leggermente colorata.</p></div>
+      <div><h3>Taglio <span>cut</span></h3><p>Proporzioni, simmetria e lucidatura decidono quanta luce restituisce la pietra.</p></div>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#visita">Prendi appuntamento</a>
+      <a class="btn btn-ghost" href="https://fatonegioielli.com/content/11-diamanti-certificati">Guida alle 4 C</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" aria-label="Servizi">
+  <ul class="wrap">
+    <li><strong>Spedizioni 24/48 h</strong>Gratis sopra 50 €</li>
+    <li><strong>Reso 14 giorni</strong>Sugli acquisti online</li>
+    <li><strong>3D Secure</strong>Pagamenti protetti</li>
+    <li><strong>Assistenza</strong>Al telefono su ogni acquisto</li>
+  </ul>
+</section>
+
+<section class="visit" id="visita" aria-labelledby="visit-title">
+  <div class="wrap">
+    <h2 class="display" id="visit-title">Vieni a trovarci <span class="script">ad Andria</span></h2>
+    <div class="visit-grid">
+      <div>
+        <dl>
+          <div><dt>Negozio</dt><dd>Corso Cavour 133/A, 76123 Andria (BT)</dd></div>
+          <div><dt>Orari, dal lunedì al sabato</dt><dd>9.00-13.00 e 17.00-20.00</dd></div>
+          <div><dt>Telefono</dt><dd><a href="tel:+390883555592">0883 555592</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:info@fatonegioielli.com">info@fatonegioielli.com</a></dd></div>
+        </dl>
+        <div class="ctas">
+          <a class="btn btn-ink" href="tel:+390883555592">Chiama il negozio</a>
+        </div>
+      </div>
+      <form class="news" novalidate>
+        <h3>Newsletter</h3>
+        <p>Iscriviti e ricevi un buono sconto del 10% sul primo acquisto.</p>
+        <label for="nl-email">La tua email</label>
+        <div class="row">
+          <input id="nl-email" name="email" type="email" autocomplete="email" required placeholder="nome@esempio.it" aria-describedby="nl-msg">
+          <button class="btn btn-ink" type="submit">Iscriviti</button>
+        </div>
+        <label class="check"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="https://fatonegioielli.com/content/9-privacy-cookie-policy">informativa privacy</a></span></label>
+        <p class="msg" id="nl-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="#main"><img src="img/logo-white.webp" width="394" height="164" loading="lazy" alt="Fatone Gioielli"></a>
+    <div class="f-cols">
+      <div><h3>Negozio</h3><ul>
+        <li><a href="https://fatonegioielli.com/4-donna">Donna</a></li>
+        <li><a href="https://fatonegioielli.com/3-uomo">Uomo</a></li>
+        <li><a href="https://fatonegioielli.com/brands">Brand</a></li>
+        <li><a href="https://fatonegioielli.com/offerte">Sconti</a></li></ul></div>
+      <div><h3>Azienda</h3><ul>
+        <li><a href="https://fatonegioielli.com/content/4-chi-siamo">Chi siamo</a></li>
+        <li><a href="https://fatonegioielli.com/contattaci">Contatti</a></li>
+        <li><a href="https://fatonegioielli.com/content/11-diamanti-certificati">Diamanti certificati</a></li></ul></div>
+      <div><h3>Servizi</h3><ul>
+        <li><a href="https://fatonegioielli.com/content/1-spedizione">Spedizioni</a></li>
+        <li><a href="https://fatonegioielli.com/content/7-pagamenti">Pagamenti</a></li>
+        <li><a href="https://fatonegioielli.com/content/10-termini-e-condizioni">Termini e condizioni</a></li>
+        <li><a href="https://fatonegioielli.com/content/9-privacy-cookie-policy">Privacy e cookie</a></li></ul></div>
+      <div><h3>Seguici</h3><ul>
+        <li><a href="[LINK FACEBOOK QUI]">Facebook</a></li>
+        <li><a href="[LINK INSTAGRAM QUI]">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>© Fatone Francesco, P.IVA IT 07288900728</p>
+      <p>Corso Cavour 133/A, Andria</p>
+    </div>
+  </div>
+</footer>
+<p class="mock-note">Anteprima di MadHat Works: un'idea di partenza, da sviluppare insieme. Foto, prodotti e prezzi presi dal sito attuale di Fatone Gioielli.</p>
+
+<script>
+// menu
+const burger = document.querySelector('.burger'), nav = document.getElementById('nav');
+burger.addEventListener('click', () => {
+  const open = burger.getAttribute('aria-expanded') !== 'true';
+  burger.setAttribute('aria-expanded', open);
+  nav.hidden = !open;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !nav.hidden) { nav.hidden = true; burger.setAttribute('aria-expanded', 'false'); burger.focus(); } });
+
+// category list swaps the image
+const list = document.querySelector('[data-cats]'), stage = document.querySelectorAll('.cat-stage img');
+const pick = a => {
+  list.querySelectorAll('li').forEach(li => li.classList.toggle('is-on', li.contains(a)));
+  stage.forEach((img, i) => img.classList.toggle('is-on', i === +a.dataset.i));
+};
+list.querySelectorAll('a').forEach(a => { a.addEventListener('mouseenter', () => pick(a)); a.addEventListener('focus', () => pick(a)); });
+
+// newsletter: mockup only, nothing is sent
+document.querySelector('.news').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, msg = f.querySelector('.msg');
+  if (!f.email.validity.valid) { msg.textContent = 'Inserisci un indirizzo email valido.'; f.email.focus(); return; }
+  if (!f.privacy.checked) { msg.textContent = 'Conferma di aver letto l\'informativa privacy.'; f.privacy.focus(); return; }
+  msg.textContent = 'Grazie, questa è un'anteprima: nella versione finale qui parte l'iscrizione.';
+  f.reset();
+});
+</script>
+</body>
+</html>
